@@ -1,8 +1,15 @@
 package com.pluralsight.sneakerdrops.models;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class Headquarters {
-    // 2 private fields
+    // 2 private fields with column names
+    @Column(name = "city")
     private String city;
+
+    @Column(name = "country")
     private String country;
 
     // Empty constructor
