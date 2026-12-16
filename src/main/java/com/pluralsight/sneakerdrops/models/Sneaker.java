@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "sneakers")
 public class Sneaker {
-    // 4 Private fields with column names
+    // 6 Private fields with column names
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "sneaker_id")
@@ -22,15 +22,23 @@ public class Sneaker {
     @Column(name = "price")
     private BigDecimal price;
 
+    @Column(name = "release_year")
+    private int releaseYear;
+
+    @Column(name = "limited_edition")
+    private boolean limitedEdition;
+
     // Empty constructor
     public Sneaker() {}
 
     // Constructor with 4 parameters
-    public Sneaker(int sneakerId, String brand, String model, BigDecimal price) {
+    public Sneaker(int sneakerId, String brand, String model, BigDecimal price, int releaseYear, boolean limitedEdition) {
         this.sneakerId = sneakerId;
         this.brand = brand;
         this.model = model;
         this.price = price;
+        this.releaseYear = releaseYear;
+        this.limitedEdition = limitedEdition;
     }
 
     // Getters/Setters
@@ -59,6 +67,20 @@ public class Sneaker {
 
     public Sneaker setPrice(BigDecimal price) {
         this.price = price;
+        return this;
+    }
+
+    public int getReleaseYear() {return releaseYear;}
+
+    public Sneaker setReleaseYear(int releaseYear) {
+        this.releaseYear = releaseYear;
+        return this;
+    }
+
+    public boolean isLimitedEdition() {return limitedEdition;}
+
+    public Sneaker setLimitedEdition(boolean limitedEdition) {
+        this.limitedEdition = limitedEdition;
         return this;
     }
 }
