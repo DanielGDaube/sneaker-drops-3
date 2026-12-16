@@ -1,12 +1,25 @@
 package com.pluralsight.sneakerdrops.models;
 
+import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 
+@Entity
+@Table(name = "sneakers")
 public class Sneaker {
-    // 4 Private fields
+    // 4 Private fields with column names
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "sneaker_id")
     private int sneakerId;
+
+    @Column(name = "brand")
     private String brand;
+
+    @Column(name = "model")
     private String model;
+
+    @Column(name = "price")
     private BigDecimal price;
 
     // Empty constructor
